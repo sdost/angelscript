@@ -66,7 +66,7 @@ project "angelscript"
   }
 
   -- Disable precompiled headers for this library
-  flags { "NoPCH" }
+  enablepch "Off"
 
   filter "system:windows"
     systemversion "latest"
