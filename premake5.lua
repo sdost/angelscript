@@ -98,10 +98,14 @@ project "angelscript"
       "sdk/angelscript/source/as_callfunc_e2k.S"
     }
 
+  -- SDE-8: AngelScript VM stays optimized in Debug. Script execution is on
+  -- the hot path in any scene with scripts attached; debug-stepping into AS
+  -- internals is exceedingly rare compared to the per-frame cost.
   filter "configurations:Debug"
     runtime "Debug"
     symbols "on"
-    optimize "off"
+    optimize "speed"
+    flags { "NoRuntimeChecks" }
 
   filter "configurations:Release"
     runtime "Release"
